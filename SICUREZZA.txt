@@ -1,0 +1,67 @@
+QUESTO BOT È SICURO?
+
+Sì, non è un virus. Tutto ciò che è incluso nello ZIP è testo e codice
+sorgente, quindi puoi aprirlo e controllare cosa fa.
+
+
+Cosa fa
+
+- Si collega al tuo WhatsApp come dispositivo collegato, come WhatsApp Web.
+- Risponde solo quando qualcuno invia un comando (#adesivo, #adesivo+audio, #aimmagine,
+  #avideo, #ritaglia, #nomeadesivo o comandi del proprietario). Non invia messaggi
+  da solo né pubblica stati.
+- I comandi del proprietario (#gruppi, #privato, #listagruppi, #consenti e
+  #rimuovi) funzionano solo con il tuo numero personale. Se li invia un'altra
+  persona, il bot non risponde.
+- Converte foto e video ricevuti in sticker e cancella solo i file temporanei.
+
+
+Cosa non fa
+
+- Non invia i tuoi dati, le tue foto o i tuoi messaggi ad altri server.
+- Non legge i tuoi contatti né i file del telefono.
+- Non richiede password o dati di pagamento.
+
+
+A cosa si collega
+
+- Durante l'installazione scarica ciò che serve da Termux (pkg) e npm,
+  fonti ufficiali dei pacchetti.
+- All'avvio verifica su GitHub la versione attuale di WhatsApp Web. Poi
+  comunica solo con WhatsApp.
+- All'avvio verifica su GitHub una nuova versione del bot. Scarica
+  l'aggiornamento solo se lo accetti.
+- Se qualcuno usa #adesivo <link>, il bot scarica il video dal sito indicato
+  (TikTok, Facebook o X) usando yt-dlp. Gli altri siti non sono consentiti.
+
+
+Dove restano i tuoi dati
+
+La tua sessione WhatsApp è salvata nella cartella baileys_auth_info sul
+telefono e non viene mai caricata da nessuna parte. Per cancellarla, ferma
+il bot ed elimina quella cartella. Puoi anche terminare la sessione da
+WhatsApp in Dispositivi collegati.
+
+Il tuo numero da proprietario è salvato in config/owners.json e le scelte
+effettuate con #gruppi, #privato e #consenti sono salvate in
+config/settings.json. Entrambi i file restano sul telefono.
+
+
+Cose da considerare
+
+- WhatsApp non permette ufficialmente i bot negli account normali, quindi
+  esiste un piccolo rischio che il numero venga bloccato. Se sei preoccupato,
+  usa un numero diverso da quello principale.
+- È meglio usare il bot solo per te o per un piccolo gruppo. Meno persone
+  inviano comandi, minore è il rischio. Con "#privato disattiva" il bot smette di
+  rispondere nelle chat private e "#consenti" lo limita ai gruppi selezionati.
+- Inserisci correttamente il tuo numero da proprietario. Chi possiede quel
+  numero può usare il bot senza limiti e controllarne i comandi.
+- Pubblicare il numero del bot è rischioso. Se molte persone gli scrivono,
+  il bot invia molti messaggi consecutivi e WhatsApp potrebbe considerarlo spam
+  e bloccare il numero. Le segnalazioni aumentano la probabilità di blocco.
+  Se lo pubblichi, usa un numero separato che sei disposto a perdere.
+- Scarica il bot solo dal suo creatore. Se qualcuno ti dà una copia modificata,
+  non puoi essere certo che sia la stessa.
+- Non condividere mai la cartella baileys_auth_info: qualcuno potrebbe usarla
+  per accedere al tuo account WhatsApp.
