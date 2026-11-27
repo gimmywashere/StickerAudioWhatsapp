@@ -25,9 +25,8 @@ const TARGET_STATIC = 280 * 1024;
 const WAVEFORM_BARS = 32;
 const FONT_SIZE = 48;
 const MAX_CHARS_PER_LINE = 13;
-const HANGUL_FILLER = '\u3164';
-const PACK_NAME = HANGUL_FILLER;
-const DEFAULT_PUBLISHER = HANGUL_FILLER;
+const PACK_NAME = '𝘼𝙐𝘿𝘽𝙊𝙏';
+const DEFAULT_PUBLISHER = 'Su TikTok';
 
 const IMAGE_EXT = {
   'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png',

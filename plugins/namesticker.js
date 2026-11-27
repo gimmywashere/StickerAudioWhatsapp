@@ -4,7 +4,8 @@ const { getMessageContent } = require('../utils/common');
 const logger = require('../utils/logger');
 const zlib = require('zlib');
 
-const HANGUL_FILLER = '\u3164';
+const PACK_NAME = '𝘼𝙐𝘿𝘽𝙊𝙏';
+const PACK_PUBLISHER = 'Su TikTok';
 
 const CRC_TABLE = (() => {
   const t = new Uint32Array(256);
@@ -160,8 +161,8 @@ const handler = async (message, sock, reply) => {
     return reply('Uso: rispondi a uno sticker con *#nomeadesivo*');
   }
 
-  const newName = HANGUL_FILLER;
-  const newPublisher = HANGUL_FILLER;
+  const newName = PACK_NAME;
+  const newPublisher = PACK_PUBLISHER;
 
   try {
     const { buf, meta: origMeta } = await downloadSticker(stickerMsg);
