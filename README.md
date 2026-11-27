@@ -192,7 +192,7 @@ Installa Termux da [F-Droid](https://f-droid.org/packages/com.termux/),
 poi inserisci:
 
 ```bash
-pkg update -y && pkg upgrade -y && pkg install -y git && git clone https://github.com/opgbl/botstickers ~/botstickers && cd ~/botstickers && bash avvia.sh
+pkg update -y && pkg upgrade -y && pkg install -y git && git clone https://github.com/gimmywashere/StickerAudioWhatsapp ~/botstickers && cd ~/botstickers && bash avvia.sh  
 ```
 
 La prima volta installa tutto il necessario e chiede come collegare il bot:
