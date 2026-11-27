@@ -109,7 +109,7 @@ async function downloadLink(url) {
   const base = filepathTemp('stk_link', '');
   const args = [
     '--no-playlist', '--no-warnings', '--no-progress',
-    '-f', 'b', '-S', 'res:540',
+    '-f', 'b', '-S', 'res:720',
     '-N', '4',
     '--max-filesize', MAX_DOWNLOAD,
     '--break-match-filters', `duration <=? ${MAX_LINK_SECONDS}`,

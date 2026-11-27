@@ -20,8 +20,8 @@ const MAX_STICKER_JOBS = 30;
 const MAX_VIDEO_DURATION = 12;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const STICKER_SIZE = 512;
-const TARGET_ANIMATED = 480 * 1024;
-const TARGET_STATIC = 280 * 1024;
+const TARGET_ANIMATED = 500 * 1024;
+const TARGET_STATIC = 500 * 1024;
 const WAVEFORM_BARS = 32;
 const FONT_SIZE = 48;
 const MAX_CHARS_PER_LINE = 13;
@@ -46,15 +46,13 @@ const BASE_FILTER =
   `scale=w=${STICKER_SIZE}:h=${STICKER_SIZE}:force_original_aspect_ratio=decrease:flags=lanczos,format=rgba,` +
   `pad=width=${STICKER_SIZE}:height=${STICKER_SIZE}:x=(${STICKER_SIZE}-iw)/2:y=(${STICKER_SIZE}-ih)/2:color=0x00000000`;
 
-const IMAGE_QUALITY = [80, 60, 40, 25];
+const IMAGE_QUALITY = [95, 85, 70, 55];
 
 const VIDEO_LEVELS = [
-  { fps: 15, q: 40 },
-  { fps: 15, q: 18 },
-  { fps: 12, q: 8 },
-  { fps: 12, q: 2 },
-  { fps: 10, q: 1 },
-  { fps: 8, q: 1 },
+  { fps: 24, q: 75 },
+  { fps: 20, q: 85 },
+  { fps: 18, q: 92 },
+  { fps: 15, q: 100 },
 ];
 const SHORTER_SECONDS = [8, 5];
 
@@ -90,7 +88,7 @@ function imageOpts(level) {
 
 function videoOpts(level, seconds = MAX_VIDEO_DURATION) {
   return [
-    '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '6', '-qscale', String(VIDEO_LEVELS[level].q),
+    '-vcodec', 'libwebp', '-lossless', '0', '-compression_level', '6', '-q:v', String(VIDEO_LEVELS[level].q),
     '-preset', 'default', '-loop', '0', '-an', '-fps_mode', 'passthrough',
     '-auto-alt-ref', '0', '-pix_fmt', 'yuva420p', '-t', String(seconds),
   ];
@@ -122,8 +120,8 @@ function buildDrawtextFilter(text) {
 }
 
 function parseOverlayText(body) {
-  const match = body.match(/^#(?:adesivo|s|sticker|stiker)(?:\+audio|\+a)?\s+["“”]([^"“”]+)["“”]/iu)
-    || body.match(/^#(?:adesivo|s|sticker|stiker)(?:\+audio|\+a)?\s+(.+)/iu);
+  const match = body.match(/^#(?:adesivo|ad|s|sticker|stiker)(?:\+audio|\+au|\+a)?\s+["“”]([^"“”]+)["“”]/iu)
+    || body.match(/^#(?:adesivo|ad|s|sticker|stiker)(?:\+audio|\+au|\+a)?\s+(.+)/iu);
   return match?.[1]?.trim() || null;
 }
 
@@ -171,7 +169,6 @@ async function convertToWebP(input, isVideo, overlayText, canShorten, preFilter 
       const result = await fs.readFile(output);
       if (result.length <= target) return result;
       if (!best || result.length < best.length) best = result;
-      if (isVideo && result.length > target * 1.8 && level + 2 < levels) level++;
     }
     if (isVideo && canShorten) {
       const last = VIDEO_LEVELS.length - 1;
@@ -315,7 +312,7 @@ async function stickerFromLink({ message, sock, reply, fail, link, body, withSou
     const { body: cleanBody, full } = parseLinkBody(body);
     const downloaded = await downloadLink(link);
     input = downloaded.file;
-    if (withSound && !downloaded.isVideo) return await fail('#adesivo+audio è per video con audio. Quel link contiene un\'immagine.');
+    if (withSound && !downloaded.isVideo) return await fail('#ad+au è per video con audio. Quel link contiene un\'immagine.');
 
     const preFilter = await buildLinkFilter(input, full);
     await makeAndSendSticker({
@@ -338,7 +335,7 @@ const sizeText = (bytes) => `Dimensione ${(bytes / 1048576).toFixed(1)} MB. Mass
 const handler = async (message, sock, reply) => {
   const jid = message.key.remoteJid;
   const body = getMessageContent(message);
-  const withSound = ['#adesivo+audio', '#s+a'].includes(body.split(/\s+/, 1)[0].toLowerCase());
+  const withSound = ['#adesivo+audio', '#ad+au', '#s+a'].includes(body.split(/\s+/, 1)[0].toLowerCase());
   const fail = async (text) => {
     await sendReaction(sock, message, '❌');
     return reply(text);
@@ -349,12 +346,12 @@ const handler = async (message, sock, reply) => {
   if (link) return stickerFromLink({ message, sock, reply, fail, link, body, withSound });
   if (!media) {
     return fail(withSound
-      ? 'Rispondi a un video con "#adesivo+audio", oppure invia "#adesivo+audio <link>".'
-      : 'Rispondi a un\'immagine o un video con "#adesivo", oppure invia "#adesivo <link>" da TikTok, Facebook o X.');
+      ? 'Rispondi a un video con "#ad+au", oppure invia "#ad+au <link>".'
+      : 'Rispondi a un\'immagine o un video con "#ad", oppure invia "#ad <link>" da TikTok, Facebook o X.');
   }
   if (media.invalid) return fail('Formato non supportato. Invia un\'immagine, un video o una GIF.');
   if (media.unsupported) return fail('Formato non supportato. Invia JPG, PNG, GIF, WEBP, BMP, MP4, WEBM, MOV, AVI o 3GP.');
-  if (withSound && !media.isVideo) return fail('#adesivo+audio è per video con audio. Usa #adesivo per le immagini.');
+  if (withSound && !media.isVideo) return fail('#ad+au è per video con audio. Usa #ad per le immagini.');
 
   const declaredSize = Number(media.content.fileLength) || 0;
   if (declaredSize > MAX_FILE_SIZE) return fail(sizeText(declaredSize));
@@ -384,7 +381,7 @@ const handler = async (message, sock, reply) => {
 };
 
 module.exports = {
-  command: '#adesivo',
-  aliases: ['#adesivo+audio', '#s', '#sticker', '#stiker', '#s+a'],
+  command: '#ad',
+  aliases: ['#adesivo', '#adesivo+audio', '#ad+au', '#s', '#sticker', '#stiker', '#s+a'],
   handler,
 };

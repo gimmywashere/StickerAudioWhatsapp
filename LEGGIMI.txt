@@ -1,10 +1,10 @@
 BOT DI STICKER PER TERMUX
 
 Cosa fa il bot:
-  #adesivo+audio              converte un video in uno sticker con audio
-  #adesivo                    converte una foto o un video in sticker
+  #ad+au                      converte un video in uno sticker con audio
+  #ad                         converte una foto o un video in sticker
                              (#sticker e #stiker funzionano ancora come alias)
-  #adesivo "ciao"             crea uno sticker con "ciao" in basso
+  #ad "ciao"                  crea uno sticker con "ciao" in basso
   #aimmagine                  converte uno sticker in immagine
   #avideo                     converte uno sticker animato in video
   #ritaglia [barre|sfondo]    trasforma un video in 1:1 (ritaglio, barre nere

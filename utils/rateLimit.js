@@ -10,12 +10,12 @@ const STICKER_WINDOW_MS = 60 * 60 * 1000;
 const STICKER_MAX       = 10;
 
 const HEAVY_COMMANDS = new Set([
-  '#adesivo+audio', '#s+a',
+  '#adesivo+audio', '#ad+au', '#s+a',
   '#avideo', '#tomp4', '#stickertovideo', '#s2mp4',
   '#ritaglia', '#recortar', '#1:1', '#1x1', '#square',
 ]);
 
-const STICKER_COMMANDS = new Set(['#adesivo', '#adesivo+audio', '#s', '#sticker', '#stiker', '#s+a']);
+const STICKER_COMMANDS = new Set(['#adesivo', '#adesivo+audio', '#ad', '#ad+au', '#s', '#sticker', '#stiker', '#s+a']);
 
 const userBuckets    = new Map();
 const heavyBuckets   = new Map();

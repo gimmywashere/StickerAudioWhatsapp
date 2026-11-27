@@ -7,7 +7,7 @@ sorgente, quindi puoi aprirlo e controllare cosa fa.
 Cosa fa
 
 - Si collega al tuo WhatsApp come dispositivo collegato, come WhatsApp Web.
-- Risponde solo quando qualcuno invia un comando (#adesivo, #adesivo+audio, #aimmagine,
+- Risponde solo quando qualcuno invia un comando (#ad, #ad+au, #aimmagine,
   #avideo, #ritaglia, #nomeadesivo o comandi del proprietario). Non invia messaggi
   da solo né pubblica stati.
 - I comandi del proprietario (#gruppi, #privato, #listagruppi, #consenti e
@@ -31,7 +31,7 @@ A cosa si collega
   comunica solo con WhatsApp.
 - All'avvio verifica su GitHub una nuova versione del bot. Scarica
   l'aggiornamento solo se lo accetti.
-- Se qualcuno usa #adesivo <link>, il bot scarica il video dal sito indicato
+- Se qualcuno usa #ad <link>, il bot scarica il video dal sito indicato
   (TikTok, Facebook o X) usando yt-dlp. Gli altri siti non sono consentiti.
 
 

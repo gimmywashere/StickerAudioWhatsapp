@@ -12,7 +12,7 @@ quindi puoi aprirlo e leggere cosa fa.
 
 - Si collega al tuo WhatsApp come dispositivo collegato, proprio come
   WhatsApp Web.
-- Risponde solo quando qualcuno invia un comando (#adesivo, #adesivo+audio, #aimmagine,
+- Risponde solo quando qualcuno invia un comando (#ad, #ad+au, #aimmagine,
   #avideo, #ritaglia, #nomeadesivo o comandi del proprietario). Non invia mai
   messaggi in autonomia né pubblica stati.
 - I comandi del proprietario (#gruppi, #privato, #listagruppi, #consenti e
@@ -34,7 +34,7 @@ quindi puoi aprirlo e leggere cosa fa.
   Poi comunica solo con WhatsApp.
 - All'avvio verifica su GitHub una nuova versione del bot. Scarica
   l'aggiornamento solo se lo accetti.
-- Se qualcuno usa `#adesivo <link>`, il bot scarica il video dal sito
+- Se qualcuno usa `#ad <link>`, il bot scarica il video dal sito
   (TikTok, Facebook o X) usando yt-dlp.
 
 #### Dove restano i tuoi dati
@@ -86,12 +86,12 @@ effettuate con #gruppi, #privato e #consenti sono salvate in
 
 | Comando | Cosa fa |
 | --- | --- |
-| `#adesivo` | Converte una foto o un video in sticker |
-| `#adesivo "ciao"` | Sticker con il testo "ciao" in basso |
-| `#adesivo <link>` | Sticker da un link (TikTok, Facebook o X), ritagliato e centrato |
-| `#adesivo <link> full` | Uguale, ma mantiene tutto il video centrato (senza ritaglio) |
-| `#adesivo+audio` | Sticker da un video con audio |
-| `#adesivo+audio <link>` | Sticker con audio da un link |
+| `#ad` | Converte una foto o un video in sticker |
+| `#ad "ciao"` | Sticker con il testo "ciao" in basso |
+| `#ad <link>` | Sticker da un link (TikTok, Facebook o X), ritagliato e centrato |
+| `#ad <link> full` | Uguale, ma mantiene tutto il video centrato (senza ritaglio) |
+| `#ad+au` | Sticker da un video con audio |
+| `#ad+au <link>` | Sticker con audio da un link |
 | `#aimmagine` | Converte uno sticker in immagine |
 | `#avideo` | Converte uno sticker animato in video |
 | `#ritaglia` | Ritaglia un video in 1:1 |
@@ -122,10 +122,10 @@ senza numero. Se non è consentito nessun gruppo, il bot funziona in ogni gruppo
 
 ### Sticker dai link
 
-Invia `#adesivo` o `#adesivo+audio` seguito da un link video, per esempio
-`#adesivo https://vm.tiktok.com/...`. Il bot scarica il video, elimina i bordi neri
+Invia `#ad` o `#ad+au` seguito da un link video, per esempio
+`#ad https://vm.tiktok.com/...`. Il bot scarica il video, elimina i bordi neri
 e lo ritaglia in quadrato. Se aggiungi `full`, non ritaglia il video e lo
-mantiene completo. Con `#adesivo+audio`, lo sticker include l'audio del video.
+mantiene completo. Con `#ad+au`, lo sticker include l'audio del video.
 
 Accetta solo link di TikTok, Facebook e X (Twitter). Con qualsiasi altro sito
 risponde che il sito non è consentito.
@@ -133,7 +133,7 @@ risponde che il sito non è consentito.
 Il video può avere dimensioni fino a 50 MB e una durata di 2 minuti.
 Lo sticker usa i primi 12 secondi.
 
-**Link:** `#adesivo <link>` richiede [yt-dlp](https://github.com/yt-dlp/yt-dlp).
+**Link:** `#ad <link>` richiede [yt-dlp](https://github.com/yt-dlp/yt-dlp).
 È facoltativo: senza, tutto il resto funziona normalmente.
 
 - Termux: `pkg install -y yt-dlp`
@@ -151,8 +151,8 @@ quindi la velocità dipende da quel dispositivo. Su un telefono poco potente,
 gli sticker richiedono più tempo che su uno potente o su PC.
 
 Le foto sono veloci su quasi tutti i dispositivi. I video richiedono più tempo
-perché il bot li converte più volte, riducendo la qualità finché lo sticker
-non rientra nel limite di dimensione di WhatsApp. `#adesivo+audio` impiega un po' di
+perché il bot li converte più volte, riducendo la qualità solo quanto necessario
+finché lo sticker non rientra nel limite di dimensione di WhatsApp. `#ad+au` impiega un po' di
 tempo in più perché estrae anche l'audio. Con un link scarica prima il video,
 quindi conta anche la velocità della connessione.
 
